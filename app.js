@@ -7,7 +7,7 @@
   // BUILD_V is replaced with the deploy timestamp by deploy-site.py, so
   // every deploy gives the data files a fresh URL and browsers cannot keep
   // serving the previous deploy's cached JSON.
-  var BUILD_V = "20261205102925";
+  var BUILD_V = "20261205104457";
   function bust(u) { return u + "?v=" + BUILD_V; }
 
   var main = document.getElementById("main");
@@ -185,6 +185,14 @@
       "the text is the French original; an English translation is to come. " +
       "It lives on its own companion site, because this one can only hold so much.</p>" +
       '<p><a href="https://llkwildcatt.github.io/la-grande-encyclopedie/">Browse La Grande Encyclopédie</a></p>' +
+      "</section>" +
+      '<section class="bible-feature">' +
+      "<h2>Chinese Histories</h2>" +
+      "<p>The Chinese histories — the Twenty-Four Histories and related records — " +
+      "in the original Chinese, with a labeled English translation beside them. " +
+      "Built in short sections through the year from free sources, each section proofread " +
+      "before it goes on the site. It lives on its own companion site, because this one can only hold so much.</p>" +
+      '<p><a href="https://llkwildcatt.github.io/chinese-histories/">Browse the Chinese Histories</a></p>' +
       "</section>" +
       '<section class="bible-feature">' +
       "<h2>More encyclopaedias and dictionaries</h2>" +

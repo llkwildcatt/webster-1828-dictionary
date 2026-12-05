@@ -232,6 +232,21 @@ footer p { margin: 0.6rem 0; }
 .doclist li:last-child { border-bottom: 0; }
 .doclist a { font-size: 1.1rem; }
 
+.ask-harlan form { display: block; }
+.ask-harlan label { display: block; font-size: 0.95rem; margin-bottom: 0.25rem; }
+.ask-harlan input, .ask-harlan textarea {
+  width: 100%;
+  font-family: inherit;
+  font-size: 1rem;
+  padding: 0.5rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: #fff;
+  color: var(--ink);
+}
+.ask-harlan textarea { resize: vertical; }
+.ask-harlan .ask-note { font-size: 0.92rem; color: var(--muted); }
+
 @media (max-width: 640px) {
   body { font-size: 17px; }
   .masthead h1 { font-size: 1.4rem; }

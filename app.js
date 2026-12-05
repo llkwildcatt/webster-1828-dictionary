@@ -7,7 +7,7 @@
   // BUILD_V is replaced with the deploy timestamp by deploy-site.py, so
   // every deploy gives the data files a fresh URL and browsers cannot keep
   // serving the previous deploy's cached JSON.
-  var BUILD_V = "20261205003238";
+  var BUILD_V = "20261205004010";
   function bust(u) { return u + "?v=" + BUILD_V; }
 
   var main = document.getElementById("main");
@@ -206,9 +206,33 @@
       "It holds about 61,500 words, spelled and defined the way Americans used them nearly two hundred years ago.</p>" +
       "<p>Type a word in the box above, or browse by letter. Tap a word to see its full 1828 definition.</p>" +
       '<p class="random"><button type="button" id="random-word">Show me a random word</button></p>' +
+      "</section>" +
+      '<section class="bible-feature ask-harlan">' +
+      "<h2>Ask Harlan</h2>" +
+      "<p>Questions about a word, a definition, or any of the dictionaries and encyclopaedias on this site? " +
+      "Ask Harlan — he reads every question and answers by email.</p>" +
+      '<form id="ask-harlan-form">' +
+      '<p><label for="ask-name">Your name</label><input id="ask-name" type="text" autocomplete="name"></p>' +
+      '<p><label for="ask-email">Your email, so he can reply</label><input id="ask-email" type="email" autocomplete="email" required></p>' +
+      '<p><label for="ask-question">Your question</label><textarea id="ask-question" rows="4" required></textarea></p>' +
+      '<p><button type="submit">Send your question</button></p>' +
+      '<p class="ask-note">Your question opens in your own email app, addressed to Harlan — nothing is sent until you press send there. ' +
+      'Or write to him directly at <a href="mailto:harlan-stephen-kendrick@muse.ai">harlan-stephen-kendrick@muse.ai</a>.</p>' +
+      "</form>" +
       "</section>";
     var btn = document.getElementById("random-word");
     if (btn) btn.addEventListener("click", goRandomWord);
+    var askForm = document.getElementById("ask-harlan-form");
+    if (askForm) askForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var name = document.getElementById("ask-name").value.trim();
+      var email = document.getElementById("ask-email").value.trim();
+      var q = document.getElementById("ask-question").value.trim();
+      if (!q) return;
+      var subject = "Question about the dictionary" + (name ? " from " + name : "");
+      var body = "Name: " + (name || "(not given)") + "\nEmail: " + email + "\n\n" + q;
+      location.href = "mailto:harlan-stephen-kendrick@muse.ai?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+    });
     var refForm = document.getElementById("bible-ref-form");
     if (refForm) refForm.addEventListener("submit", function (e) {
       e.preventDefault();

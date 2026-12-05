@@ -8,7 +8,7 @@
   "dictionary_entries": 32890,
   "distinct_keys": 29079,
   "words": 3475622,
-  "words_entries_text": 3457325,
+  "words_entries_text": 3457321,
   "words_note": "3,475,622 is the cleaned-text total after the 2026-11-27 no-omission audit's 550 word restorations (was 3,475,640 at the original build). Entry text totals 3,457,325 words; the gap is the file header, page markers and the text of entries the parser missed (still present in the cleaned file in reading order).",
   "letters": 26,
   "letters_note": "Johnson has real J (272 entries) and U (1,419 entries) sections, so j.json and u.json exist. Entries are filed by the first letter of the lookup key; the site looks an entry up by fetching the file named after the first letter of its key.",
